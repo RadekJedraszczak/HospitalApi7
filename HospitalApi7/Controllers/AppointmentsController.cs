@@ -41,7 +41,6 @@ public class AppointmentsController : ControllerBase
           command.Parameters.AddWithValue("@Status", string.IsNullOrEmpty(status) ? DBNull.Value : status);
           command.Parameters.AddWithValue("@PatientLastName", string.IsNullOrEmpty(patientLastName) ? DBNull.Value : patientLastName);
           
-          command.Parameters.Add("@IdAppointment", SqlDbType.Int).Value = idAppointment;
           
           await using var reader = await command.ExecuteReaderAsync();
           while (await reader.ReadAsync())
@@ -108,7 +107,7 @@ public class AppointmentsController : ControllerBase
             return BadRequest("Termin wizyty nie może być w przeszłości.");
             
         if (string.IsNullOrWhiteSpace(request.Reason) || request.Reason.Length > 250)
-            return BadRequest("Opis wizyty nie może być pusty i musi mieć maksymalnie 250 znaków.");
+            return BadRequest("Opis wizyty nie może być pusty i mieć maksymalnie 250 znaków.");
 
         await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync();
@@ -158,7 +157,7 @@ public class AppointmentsController : ControllerBase
     public async Task<IActionResult> UpdateAppointment(int idAppointment,
         [FromBody] UpdateAppointmentRequestDto request)
     {
-        var validStatuses = new[] { "Sheduled", "Completed", "Cancelled" };
+        var validStatuses = new[] { "Scheduled", "Completed", "Cancelled" };
         if (!validStatuses.Contains(request.Status))
             return BadRequest("Nieprawidłowy status wizyty");
 
