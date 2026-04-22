@@ -18,6 +18,7 @@ public class AppointmentsController : ControllerBase
      }
 
      [HttpGet]
+     
      public async Task<IActionResult> GetAppointments([FromQuery] string? status, [FromQuery] string? patientLastName)
      {
           var appointments = new List<AppointmentListDto>();
