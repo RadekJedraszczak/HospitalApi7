@@ -1,0 +1,6 @@
+@HospitalApi7_HostAddress = http://localhost:5149
+
+GET {{HospitalApi7_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
