@@ -179,12 +179,10 @@ public class AppointmentsController : ControllerBase
             currentStatus = reader.GetString(0);
             currentDate = reader.GetDateTime(1);
         }
-
-        // 2. Reguły biznesowe
+        
         if (currentStatus == "Completed" && currentDate != request.AppointmentDate)
             return Conflict("Nie można zmienić terminu zakończonej wizyty.");
-
-        // Sprawdzenie konfliktu terminu dla lekarza (jeśli data się zmieniła)
+        
         if (currentDate != request.AppointmentDate)
         {
             var conflictQuery = "SELECT COUNT(1) FROM dbo.Appointments WHERE IdDoctor = @IdDoctor AND AppointmentDate = @AppointmentDate AND IdAppointment != @IdAppointment";
@@ -196,8 +194,7 @@ public class AppointmentsController : ControllerBase
             if ((int)(await conflictCmd.ExecuteScalarAsync() ?? 0) > 0)
                 return Conflict("Lekarz ma już zaplanowaną wizytę w tym terminie.");
         }
-
-        // 3. Aktualizacja
+        
         var updateQuery = @"
             UPDATE dbo.Appointments 
             SET IdPatient = @IdPatient, IdDoctor = @IdDoctor, AppointmentDate = @AppointmentDate, 
